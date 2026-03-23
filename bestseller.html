@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bestsellers – Ocean Collection</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: #080808;
+      background-image: radial-gradient(ellipse 100% 40% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 60%);
+      color: #E8D49A;
+    }
+    header {
+      background: #0A0A0A; border-bottom: 1px solid #2A2200;
+      padding: 0 2.5rem; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-weight: 400; color: #C9A84C;
+      display: flex; flex-direction: column; line-height: 1.2; letter-spacing: 0.06em;
+    }
+    .logo span {
+      font-family: 'Jost', sans-serif; font-size: 9px; font-weight: 300;
+      color: #7A6030; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 2rem; }
+    nav a {
+      font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 400;
+      color: #7A6030; text-decoration: none; letter-spacing: 0.05em; transition: color 0.15s;
+    }
+    nav a:hover { color: #C9A84C; }
+    nav li:last-child a {
+      background: #C9A84C; color: #080808; padding: 7px 18px;
+      border-radius: 2px; font-weight: 500; letter-spacing: 0.1em;
+      font-size: 11px; text-transform: uppercase;
+    }
+    nav li:last-child a:hover { background: #E8C86A; }
+
+    .page-header { text-align: center; padding: 3.5rem 2rem 1rem; }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 5vw, 52px); font-weight: 300;
+      color: #E8D49A; letter-spacing: 0.06em; margin-bottom: 8px;
+    }
+    .page-header h1 span { color: #C9A84C; }
+    .ornament-line {
+      display: flex; align-items: center; gap: 12px;
+      max-width: 280px; margin: 0 auto 0.5rem;
+    }
+    .ornament-line::before, .ornament-line::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, #C9A84C, transparent);
+    }
+    .ornament-diamond { width: 6px; height: 6px; background: #C9A84C; transform: rotate(45deg); }
+    .page-header p {
+      font-size: 11px; font-weight: 300; color: #5A4A20;
+      letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 2rem;
+    }
+    .back-link {
+      display: inline-block; margin: 0 2.5rem 1.5rem;
+      font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #5A4A20; text-decoration: none; transition: color 0.15s;
+    }
+    .back-link:hover { color: #C9A84C; }
+    .products {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px; background: rgba(201,168,76,0.08);
+      border-top: 1px solid rgba(201,168,76,0.08);
+    }
+    .product {
+      background: #0A0A0A; padding: 1.25rem 1rem;
+      text-align: center; transition: background 0.2s;
+      display: flex; flex-direction: column; gap: 8px; align-items: center;
+    }
+    .product:hover { background: #0E0E0E; }
+    .product img { width: 100%; }
+    .product h3, .product h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px; font-weight: 400;
+      color: #E8D49A; letter-spacing: 0.04em; margin: 0;
+    }
+    .product p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px; color: #C9A84C; font-weight: 400; margin: 0;
+    }
+    .product button {
+      width: 100%; padding: 8px 6px;
+      font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      border-radius: 2px; cursor: pointer; transition: all 0.15s;
+    }
+    .product button:first-of-type {
+      background: transparent; color: #C9A84C;
+      border: 1px solid rgba(201,168,76,0.35);
+    }
+    .product button:first-of-type:hover { background: rgba(201,168,76,0.08); border-color: #C9A84C; }
+    .product button:last-of-type { background: #C9A84C; color: #080808; border: none; }
+    .product button:last-of-type:hover { background: #E8C86A; box-shadow: 0 0 12px rgba(201,168,76,0.25); }
+    .page-footer {
+      text-align: center; padding: 2rem;
+      border-top: 1px solid rgba(201,168,76,0.08);
+      font-size: 11px; color: #3A2F10; letter-spacing: 0.1em; margin-top: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      OCEAN COLLECTION
+      <span>The Art of Pure Attar</span>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+        <li><a href="cart.html">Checkout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <h1>Best<span>sellers</span></h1>
+    <div class="ornament-line"><div class="ornament-diamond"></div></div>
+    <p>Our most loved fragrances</p>
+  </div>
+
+  <a href="index.html" class="back-link">← Back to all fragrances</a>
+
+  <div class="products" data-category="bestseller">
+    <div class="product"><img src="image/r7.jpeg"><h4>RUBY MYSTIQUE ESSENCE</h4><p>₹160</p><button onclick="addToCart('RUBY MYSTIQUE ESSENCE',160)">Add To Cart</button><button onclick="buyNow('RUBY MYSTIQUE ESSENCE',160)">Buy Now</button></div>
+    <div class="product"><img src="image/MID NIGHT.jpg"><h3>MID NIGHT MOOD</h3><p>₹3220</p><button onclick="addToCart('MID NIGHT MOOD',3220)">Add To Cart</button><button onclick="buyNow('MID NIGHT MOOD',3220)">Buy Now</button></div>
+    <div class="product"><img src="image/JASMIN.jpeg"><h3>DESERT JASMINE</h3><p>₹2222</p><button onclick="addToCart('DESERT JASMINE',2222)">Add To Cart</button><button onclick="buyNow('DESERT JASMINE',2222)">Buy Now</button></div>
+    <div class="product"><img src="image/white oud.jpeg"><h4>WHITE OUD</h4><p>₹21499</p><button onclick="addToCart('WHITE OUD',21499)">Add To Cart</button><button onclick="buyNow('WHITE OUD',21499)">Buy Now</button></div>
+    <div class="product"><img src="image/val.jpeg"><h3>VANILLA AMBER</h3><p>₹1500</p><button onclick="addToCart('vanilla amber',1500)">Add To Cart</button><button onclick="buyNow('vanilla amber',1500)">Buy Now</button></div>
+  </div>
+
+  <div class="page-footer">© 2026 Ocean Collection | The Art of Pure Attar</div>
+
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script src="productStore.js"></script>
+  <script src="injectAdminProducts.js"></script>
+  <script src="reviewStore.js"></script>
+  <script src="productReviews.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="navbar-auth.js"></script>
+
+</body>
+</html>

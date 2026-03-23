@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment – Ocean Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: #080808;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.18) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .wrapper { width: 100%; max-width: 480px; }
+    .top-ornament { text-align: center; margin-bottom: 1.5rem; }
+    .top-ornament .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; font-weight: 300;
+      letter-spacing: 0.35em; text-transform: uppercase; color: #C9A84C;
+    }
+    .top-ornament .line { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .top-ornament .line::before,
+    .top-ornament .line::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, #C9A84C, transparent);
+    }
+    .top-ornament .diamond { width: 6px; height: 6px; background: #C9A84C; transform: rotate(45deg); }
+    .card {
+      background: #0E0E0E; border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 4px; padding: 2.5rem 2.5rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 300;
+      color: #E8D49A; letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .card-title span { color: #C9A84C; }
+    .subtitle {
+      font-size: 12px; font-weight: 300; color: #5A4A20;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.75rem;
+    }
+    .amount-box {
+      background: #0A0A0A; border: 1px solid #2A2000; border-radius: 2px;
+      padding: 14px 18px; margin-bottom: 1.75rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .amount-box .label { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #7A6030; }
+    .amount-box .value { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: #C9A84C; }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 1.25rem 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.15); }
+    .divider span { font-size: 10px; letter-spacing: 0.2em; color: #5A4A20; text-transform: uppercase; }
+    .pay-btn {
+      width: 100%; padding: 13px; margin-bottom: 12px;
+      font-family: 'Jost', sans-serif; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      border: none; border-radius: 2px; cursor: pointer; transition: background 0.2s, box-shadow 0.2s;
+    }
+    .pay-btn.primary { background: #C9A84C; color: #080808; }
+    .pay-btn.primary:hover { background: #E8C86A; box-shadow: 0 0 30px rgba(201,168,76,0.3); }
+    .pay-btn.secondary { background: transparent; color: #C9A84C; border: 1px solid rgba(201,168,76,0.35); }
+    .pay-btn.secondary:hover { background: rgba(201,168,76,0.06); border-color: #C9A84C; }
+    .qr-section { display: none; flex-direction: column; align-items: center; margin-top: 1.5rem; gap: 12px; }
+    .qr-section.show { display: flex; }
+    .qr-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #7A6030; }
+    .qr-frame { border: 1px solid rgba(201,168,76,0.3); border-radius: 4px; padding: 12px; background: #F5F5F0; }
+    .qr-frame img { display: block; border-radius: 2px; }
+    .upi-id { font-size: 12px; color: #8A7340; letter-spacing: 0.08em; }
+    .msg { display: none; margin-top: 14px; padding: 12px 16px; border-radius: 2px; font-size: 13px; font-weight: 300; letter-spacing: 0.05em; }
+    .msg.success { display: block; background: #081208; color: #6EC98A; border: 1px solid #1A4A2A; }
+    .msg.error   { display: block; background: #120808; color: #E57373; border: 1px solid #4A1A1A; }
+    .bottom-ornament { text-align: center; margin-top: 1.5rem; }
+    .bottom-ornament p { font-size: 12px; font-weight: 300; color: #5A4A20; letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="top-ornament">
+    <div class="brand">Ocean Collection</div>
+    <div class="line"><div class="diamond"></div></div>
+  </div>
+
+  <div class="card">
+    <h1 class="card-title">Select <span>Payment</span></h1>
+    <p class="subtitle">The Art of Pure Attar</p>
+
+    <div class="amount-box">
+      <span class="label">Amount to pay</span>
+      <span class="value" id="amount-display">₹0</span>
+    </div>
+
+    <button class="pay-btn primary" onclick="upi()">UPI Payment</button>
+    <button class="pay-btn secondary" onclick="cod()">Cash on Delivery</button>
+
+    <div class="qr-section" id="qr-section">
+      <div class="divider"><span>Scan to Pay</span></div>
+      <p class="qr-label">Point your UPI app at this code</p>
+      <div class="qr-frame">
+        <img id="upiQR" width="200" height="200" alt="UPI QR Code">
+      </div>
+      <p class="upi-id" id="upi-id-display"></p>
+    </div>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="bottom-ornament">
+    <p>Secure payment &mdash; Your transaction is protected</p>
+  </div>
+</div>
+
+<script>
+  // ── Supabase ────────────────────────────────────────────────────
+  const SUPABASE_URL  = 'https://fhycrdnrbekttjpzepwy.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZoeWNyZG5yYmVrdHRqcHplcHd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0MjM4MzgsImV4cCI6MjA4ODk5OTgzOH0.6zPI0zIaLdHC3_qig7_JSw4JxxEa8TaRtVPgXJ74EI0';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+  const upiID = 'gudekarshoman@okhdfcbank';
+  const amount = new URLSearchParams(window.location.search).get('total') || '0';
+
+  document.getElementById('amount-display').textContent = '₹' + amount;
+
+  // ── UPI ─────────────────────────────────────────────────────────
+  function upi() {
+    const upiLink =
+      'upi://pay?pa=' + upiID +
+      '&pn=OceanCollection' +
+      '&am=' + amount +
+      '&cu=INR';
+
+    const qrSrc =
+      'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' +
+      encodeURIComponent(upiLink);
+
+    document.getElementById('upiQR').src = qrSrc;
+    document.getElementById('upi-id-display').textContent = upiID;
+    document.getElementById('qr-section').classList.add('show');
+
+    saveOrder('UPI');
+  }
+
+  // ── COD ─────────────────────────────────────────────────────────
+  function cod() {
+    document.getElementById('msg').textContent =
+      'Order placed! Pay ₹' + amount + ' on delivery.';
+    document.getElementById('msg').className = 'msg success';
+    saveOrder('COD');
+  }
+
+  // ── Save order to Supabase ───────────────────────────────────────
+  async function saveOrder(paymentMethod) {
+    const { data: { user } } = await db.auth.getUser();
+
+    const cart     = JSON.parse(localStorage.getItem('cart')) || [];
+    const items    = cart.length
+      ? cart.map(i => i.name + ' (₹' + i.price + ')').join(', ')
+      : 'N/A';
+    const shipping = JSON.parse(sessionStorage.getItem('shipping') || '{}');
+
+    const payload = {
+      user_id:          user ? user.id    : null,
+      user_email:       user ? user.email : 'guest',
+      items:            items,
+      total:            parseInt(amount),
+      payment_method:   paymentMethod,
+      shipping_name:    shipping.name    || null,
+      shipping_phone:   shipping.phone   || null,
+      shipping_address: shipping.address || null
+    };
+
+    console.log('Saving order:', payload);
+
+    const { data, error } = await db.from('orders').insert(payload);
+
+    if (error) {
+      console.error('Order save error:', error.message);
+    } else {
+      console.log('Order saved!', data);
+      localStorage.removeItem('cart');
+      localStorage.removeItem('totalAmount');
+    }
+  }
+</script>
+
+</body>
+</html>

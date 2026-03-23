@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .login-wrap { max-width: 520px; margin: 0 auto; padding: 80px 20px; }
+    .login-title { text-align: center; margin-bottom: 18px; }
+    .login-title h1 { font-family: Playfair Display; color: #d4af37; margin: 0; }
+    .login-sub { color: #ccc; margin-top: 8px; }
+    .panel { border: 1px solid #333; background: #0b0b0b; padding: 22px; }
+    .field { display: grid; gap: 6px; margin: 12px 0; }
+    .field label { color: #ccc; font-size: 14px; }
+    .field input {
+      background: #111; border: 1px solid #333; color: white; padding: 12px;
+      outline: none;
+    }
+    .actions { margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { padding: 12px 16px; cursor: pointer; border: 1px solid #d4af37; background: transparent; color: #d4af37; }
+    .btn.primary { background: #d4af37; color: black; border-color: #d4af37; font-weight: 700; }
+    .note { color: #aaa; font-size: 13px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-title">
+      <h1>Admin Login</h1>
+      <div class="login-sub">Enter Admin User ID and Password</div>
+      <a class="back-btn" href="index.html">Back to Home</a>
+    </div>
+
+    <div class="panel">
+      <form id="adminLoginForm">
+        <div class="field">
+          <label>Admin User ID</label>
+          <input id="adminUserId" type="text" placeholder="adminproduct@gmail.com" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="adminPassword" type="password" placeholder="•••••" required />
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit">Login</button>
+        </div>
+        <div class="note" style="margin-top: 12px;">
+          Credentials are set in <span style="color:#ccc;">adminAuth.js</span>.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="adminAuth.js"></script>
+  <script>
+    (function () {
+      if (window.AdminAuth && window.AdminAuth.isLoggedIn()) {
+        window.location.href = "admin.html";
+        return;
+      }
+
+      const form = document.getElementById("adminLoginForm");
+      const userIdEl = document.getElementById("adminUserId");
+      const passEl = document.getElementById("adminPassword");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const ok = window.AdminAuth.login(userIdEl.value, passEl.value);
+        if (!ok) {
+          alert("Invalid admin credentials.");
+          return;
+        }
+        window.location.href = "admin.html";
+      });
+    })();
+  </script>
+</body>
+</html>
+

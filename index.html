@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCEAN-COLLECTION – Luxury Attars</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="1style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: #080808;
+      background-image: radial-gradient(ellipse 100% 40% at 50% 0%, rgba(201, 168, 76, 0.12) 0%, transparent 60%);
+      color: #E8D49A;
+    }
+
+    /* ── Navbar ── */
+    header {
+      background: #0A0A0A;
+      border-bottom: 1px solid #2A2200;
+      padding: 0 2.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: #C9A84C;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+    }
+
+    .logo span {
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      font-weight: 300;
+      color: #7A6030;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: #7A6030;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.15s;
+    }
+
+    nav a:hover {
+      color: #C9A84C;
+    }
+
+    nav li:last-child a {
+      background: #C9A84C;
+      color: #080808;
+      padding: 7px 18px;
+      border-radius: 2px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    nav li:last-child a:hover {
+      background: #E8C86A;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 7vw, 72px);
+      font-weight: 300;
+      color: #E8D49A;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 300;
+      color: #C9A84C;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content p {
+      font-size: 14px;
+      font-weight: 300;
+      color: #7A6030;
+      letter-spacing: 0.06em;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .gold-btn {
+      background: #C9A84C;
+      color: #080808;
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .gold-btn:hover {
+      background: #E8C86A;
+      box-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+    }
+
+    .outline-btn {
+      background: transparent;
+      color: #C9A84C;
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .outline-btn:hover {
+      background: rgba(201, 168, 76, 0.06);
+      border-color: #C9A84C;
+    }
+
+    /* ── Categories ── */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      background: rgba(201, 168, 76, 0.1);
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+      margin: 4rem 0;
+    }
+
+    .cat-card {
+      background: #0A0A0A;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .cat-card:hover {
+      background: #0E0E0E;
+    }
+
+    .cat-card img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+
+    .cat-card:hover img {
+      opacity: 1;
+    }
+
+    .cat-card h3 {
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #C9A84C;
+    }
+
+    /* ── Portfolio ── */
+    .portfolio {
+      text-align: center;
+      padding: 3rem 2rem 1.5rem;
+    }
+
+    .portfolio h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: #E8D49A;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 300px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .ornament-line::before,
+    .ornament-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #C9A84C, transparent);
+    }
+
+    .ornament-diamond {
+      width: 6px;
+      height: 6px;
+      background: #C9A84C;
+      transform: rotate(45deg);
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .filter-buttons h3 {
+      font-weight: 400;
+    }
+
+    .filter-buttons .btn {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #7A6030;
+      text-decoration: none;
+      padding: 7px 16px;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      border-radius: 2px;
+      transition: all 0.15s;
+    }
+
+    .filter-buttons .btn:hover,
+    .filter-buttons .btn.active {
+      color: #C9A84C;
+      border-color: rgba(201, 168, 76, 0.4);
+    }
+
+    /* ── Products — keep original image sizing from style.css, only override buttons ── */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      background: rgba(201, 168, 76, 0.08);
+      border-top: 1px solid rgba(201, 168, 76, 0.08);
+    }
+
+    .product {
+      background: #0A0A0A;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      transition: background 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .product:hover {
+      background: #0E0E0E;
+    }
+
+    /* Image — NO height/object-fit override, let style.css handle it */
+    .product img {
+      width: 100%;
+    }
+
+    .product h3,
+    .product h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 400;
+      color: #E8D49A;
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+
+    .product p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: #C9A84C;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    /* Buttons side by side */
+    .product-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .product button {
+      padding: 8px 6px;
+      font-family: 'Jost', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.15s;
+      width: 100%;
+    }
+
+    .product button:first-of-type {
+      background: transparent;
+      color: #C9A84C;
+      border: 1px solid rgba(201, 168, 76, 0.35);
+    }
+
+    .product button:first-of-type:hover {
+      background: rgba(201, 168, 76, 0.08);
+      border-color: #C9A84C;
+    }
+
+    .product button:last-of-type {
+      background: #C9A84C;
+      color: #080808;
+      border: none;
+    }
+
+    .product button:last-of-type:hover {
+      background: #E8C86A;
+      box-shadow: 0 0 12px rgba(201, 168, 76, 0.25);
+    }
+
+    /* ── Consult ── */
+    .consult {
+      text-align: center;
+      padding: 5rem 2rem;
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+    }
+
+    .consult h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: #E8D49A;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+
+    .consult p {
+      font-size: 14px;
+      font-weight: 300;
+      color: #7A6030;
+      letter-spacing: 0.06em;
+      line-height: 1.8;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: #050505;
+    }
+
+    footer>p {
+      text-align: center;
+      padding: 1rem;
+      font-size: 11px;
+      color: #ffffff;
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+    }
+
+    .footer {
+      padding: 3rem 2rem;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto 2rem;
+    }
+
+    .footer-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: #000000;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .footer-box p {
+      font-size: 13px;
+      font-weight: 300;
+      color: #ffffff;
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201, 168, 76, 0.08);
+      font-size: 11px;
+      color: #ffffff;
+      letter-spacing: 0.1em;
+      line-height: 1.8;
+    }
+
+    .fragrance-filter {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 100%, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+      z-index: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      OCEAN COLLECTION
+      <span>The Art of Pure Attar</span>
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Sign Up</a></li>
+        <li><a href="cart.html">Checkout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Pure. Traditional.</h1>
+      <h2>Timeless Fragrance</h2>
+      <p>Experience the royal essence of Middle Eastern and Indian perfumery.<br>
+        Handcrafted attars and premium perfumes by <b style="color:#C9A84C;font-weight:400;">Soman Sarfaraz Gudekar</b>
+      </p>
+      <div class="hero-buttons">
+        <a href="bestseller.html"><button class="gold-btn">Shop Bestsellers</button></a>
+        <a href="giftset.html"><button class="outline-btn">Gift Sets</button></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="categories">
+    <div class="cat-card"><a href="attar.html"><img src="image/HOME PAGE .png"></a>
+      <h3>Luxury Attar</h3>
+    </div>
+    <div class="cat-card"><a href="giftset.html"><img src="image/gift set home page .png"></a>
+      <h3>Gift Sets</h3>
+    </div>
+    <div class="cat-card"><a href="perfume.html"><img src="image/BEST PERFUME .png"></a>
+      <h3>Luxury Perfume</h3>
+    </div>
+  </section>
+
+  <section class="portfolio">
+    <h2>Our Fragrance Portfolio</h2>
+    <div class="ornament-line">
+      <div class="ornament-diamond"></div>
+    </div>
+    <div class="filter-buttons">
+      <h3><a href="index.html" class="btn active">Everything</a></h3>
+      <h3><a href="attar.html" class="btn">Attar</a></h3>
+      <h3><a href="rollon.html" class="btn">Roll-On</a></h3>
+      <h3><a href="wax.html" class="btn">Wax</a></h3>
+      <h3><a href="perfume.html" class="btn">Perfume</a></h3>
+      <h3><a href="giftset.html" class="btn">Gift Set</a></h3>
+    </div>
+  </section>
+
+  <div class="products">
+    <div class="product"><img src="image/honey oud .jpeg">
+      <h4>HONEY OUD</h4>
+      <p>₹11999</p><button onclick="addToCart('HONEY OUD',11999)">Add To Cart</button><button
+        onclick="buyNow('HONEY OUD',11999)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/white oud.jpeg">
+      <h4>WHITE OUD</h4>
+      <p>₹21499</p><button onclick="addToCart('WHITE OUD',21499)">Add To Cart</button><button
+        onclick="buyNow('WHITE OUD',21499)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/ceo.jpeg">
+      <h4>CEO MAN</h4>
+      <p>₹1799</p><button onclick="addToCart('CEO MAN',1799)">Add To Cart</button><button
+        onclick="buyNow('CEO MAN',1799)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/marj.jpeg">
+      <h4>MARJ</h4>
+      <p>₹7500</p><button onclick="addToCart('MARJ',7500)">Add To Cart</button><button onclick="buyNow('MARJ',7500)">Buy
+        Now</button>
+    </div>
+    <div class="product"><img src="image/jannatul firdous.jpeg">
+      <h4>JANNATUL FIRDOUS</h4>
+      <p>₹4500</p><button onclick="addToCart('jannatul firdous',4500)">Add To Cart</button><button
+        onclick="buyNow('jannatul firdous',4500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/oud .jpeg">
+      <h4>OUD</h4>
+      <p>₹6700</p><button onclick="addToCart('OUD',6700)">Add To Cart</button><button onclick="buyNow('OUD',6700)">Buy
+        Now</button>
+    </div>
+    <div class="product"><img src="image/rose noir.jpeg">
+      <h4>ROSE NOIR</h4>
+      <p>₹3500</p><button onclick="addToCart('ROSE NOIR',3500)">Add To Cart</button><button
+        onclick="buyNow('ROSE NOIR',3500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/zummer.jpeg">
+      <h4>ZUMMER</h4>
+      <p>₹17500</p><button onclick="addToCart('ZUMMER',17500)">Add To Cart</button><button
+        onclick="buyNow('ZUMMER',17500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/kaaf.jpeg">
+      <h4>KAAF</h4>
+      <p>₹3600</p><button onclick="addToCart('KAAF',3600)">Add To Cart</button><button onclick="buyNow('KAAF',3600)">Buy
+        Now</button>
+    </div>
+    <div class="product"><img src="image/summer oud .jpeg">
+      <h4>SUMMER OUD</h4>
+      <p>₹2500</p><button onclick="addToCart('SUMMER OUD',2500)">Add To Cart</button><button
+        onclick="buyNow('SUMMER OUD',2500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/blue .jpeg">
+      <h4>BLUE</h4>
+      <p>₹6000</p><button onclick="addToCart('BLUE',6000)">Add To Cart</button><button onclick="buyNow('BLUE',6000)">Buy
+        Now</button>
+    </div>
+    <div class="product"><img src="image/ignite oud.jpeg">
+      <h4>IGNITE OUD</h4>
+      <p>₹17500</p><button onclick="addToCart('IGNITE OUD',17500)">Add To Cart</button><button
+        onclick="buyNow('IGNITE OUD',17500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/blue oud .jpeg">
+      <h4>BLUE OUD</h4>
+      <p>₹11000</p><button onclick="addToCart('BLUE OUD',11000)">Add To Cart</button><button
+        onclick="buyNow('BLUE OUD',11000)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/muzen.jpeg">
+      <h4>MUZN</h4>
+      <p>₹7500</p><button onclick="addToCart('MUZN',7500)">Add To Cart</button><button onclick="buyNow('MUZN',7500)">Buy
+        Now</button>
+    </div>
+    <div class="product"><img src="image/azure .jpeg">
+      <h4>AZURE ROYAL</h4>
+      <p>₹14500</p><button onclick="addToCart('AZURE ROYAL',14500)">Add To Cart</button><button
+        onclick="buyNow('AZURE ROYAL',14500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/oud classs.jpeg">
+      <h4>OUD CLASSIC</h4>
+      <p>₹17500</p><button onclick="addToCart('OUD CLASSIC',17500)">Add To Cart</button><button
+        onclick="buyNow('OUD CLASSIC',17500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/GOLDEN SAND .jpg">
+      <h3>GOLDEN SAND</h3>
+      <p>₹5500</p><button onclick="addToCart('GOLDEN SAND',5500)">Add To Cart</button><button
+        onclick="buyNow('GOLDEN SAND',5500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/SULTAN.jpeg">
+      <h3>SULTAN OUD</h3>
+      <p>₹6500</p><button onclick="addToCart('SULTAN OUD',6500)">Add To Cart</button><button
+        onclick="buyNow('SULTAN OUD',6500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/ADIL QADRI.jpeg">
+      <h3>ADIL QADRI SPECIAL</h3>
+      <p>₹2500</p><button onclick="addToCart('ADIL QADRI SPECIAL',2500)">Add To Cart</button><button
+        onclick="buyNow('ADIL QADRI SPECIAL',2500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/MID NIGHT.jpg">
+      <h3>MID NIGHT MOOD</h3>
+      <p>₹3220</p><button onclick="addToCart('MID NIGHT MOOD',3220)">Add To Cart</button><button
+        onclick="buyNow('MID NIGHT MOOD',3220)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/ROYAL AMBER .jpeg">
+      <h3>ROYAL AMBER</h3>
+      <p>₹4444</p><button onclick="addToCart('ROYAL AMBER',4444)">Add To Cart</button><button
+        onclick="buyNow('ROYAL AMBER',4444)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/JASMIN.jpeg">
+      <h3>DESERT JASMINE</h3>
+      <p>₹2222</p><button onclick="addToCart('DESERT JASMINE',2222)">Add To Cart</button><button
+        onclick="buyNow('DESERT JASMINE',2222)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/w1.jpeg">
+      <h3>JASMINE BLISS</h3>
+      <p>₹700</p><button onclick="addToCart('jasmine bliss',700)">Add To Cart</button><button
+        onclick="buyNow('jasmine bliss',700)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/w2.jpeg">
+      <h3>ROSE ELEGANCE</h3>
+      <p>₹805</p><button onclick="addToCart('rose elegance',805)">Add To Cart</button><button
+        onclick="buyNow('rose elegance',805)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/sapa.jpeg">
+      <h3>ROYAL SAPPHIRE</h3>
+      <p>₹1200</p><button onclick="addToCart('royal sapphire',1200)">Add To Cart</button><button
+        onclick="buyNow('royal sapphire',1200)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/val.jpeg">
+      <h3>VANILLA AMBER</h3>
+      <p>₹1500</p><button onclick="addToCart('vanilla amber',1500)">Add To Cart</button><button
+        onclick="buyNow('vanilla amber',1500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/laven.jpeg">
+      <h3>LAVENDER DREAM</h3>
+      <p>₹2000</p><button onclick="addToCart('lavender dream',2000)">Add To Cart</button><button
+        onclick="buyNow('lavender dream',2000)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/w6.jpeg">
+      <h3>CITRUS GROVE</h3>
+      <p>₹760</p><button onclick="addToCart('citrus grove',760)">Add To Cart</button><button
+        onclick="buyNow('citrus grove',760)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/w7.jpeg">
+      <h3>OCEAN BREEZE</h3>
+      <p>₹1300</p><button onclick="addToCart('ocean breeze',1300)">Add To Cart</button><button
+        onclick="buyNow('ocean breeze',1300)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/w8.jpeg">
+      <h3>PATCHOULI MYSTIC</h3>
+      <p>₹2200</p><button onclick="addToCart('patchouli mystic',2200)">Add To Cart</button><button
+        onclick="buyNow('patchouli mystic',2200)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/p1.jpeg">
+      <h3>AETHEREAL BLOSSOM</h3>
+      <p>₹1000</p><button onclick="addToCart('AETHEREAL BLOSSOM',1000)">Add To Cart</button><button
+        onclick="buyNow('AETHEREAL BLOSSOM',1000)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/p2.jpeg">
+      <h3>VELVET OUD</h3>
+      <p>₹999</p><button onclick="addToCart('VELVET OUD',999)">Add To Cart</button><button
+        onclick="buyNow('VELVET OUD',999)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/p3.jpeg">
+      <h3>SILVER SAPPHIRE</h3>
+      <p>₹1100</p><button onclick="addToCart('SILVER SAPPHIRE',1100)">Add To Cart</button><button
+        onclick="buyNow('SILVER SAPPHIRE',1100)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/p4.jpeg">
+      <h3>AMBER LUNA</h3>
+      <p>₹1200</p><button onclick="addToCart('AMBER LUNA',1200)">Add To Cart</button><button
+        onclick="buyNow('AMBER LUNA',1200)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/p5.jpeg">
+      <h3>WILD NEROLI</h3>
+      <p>₹900</p><button onclick="addToCart('WILD NEROLI',900)">Add To Cart</button><button
+        onclick="buyNow('WILD NEROLI',900)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/p6.jpeg">
+      <h3>MYSTIC JASMINE</h3>
+      <p>₹1500</p><button onclick="addToCart('MYSTIC JASMINE',1500)">Add To Cart</button><button
+        onclick="buyNow('MYSTIC JASMINE',1500)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/p7.jpeg">
+      <h3>CRIMSON ROSE</h3>
+      <p>₹750</p><button onclick="addToCart('CRIMSON ROSE',750)">Add To Cart</button><button
+        onclick="buyNow('CRIMSON ROSE',750)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/p8.jpeg">
+      <h3>BLACK ORCHID</h3>
+      <p>₹1299</p><button onclick="addToCart('BLACK ORCHID',1299)">Add To Cart</button><button
+        onclick="buyNow('BLACK ORCHID',1299)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/r1.jpeg">
+      <h4>SULTAN OUD</h4>
+      <p>₹200</p><button onclick="addToCart('sultan oud',200)">Add To Cart</button><button
+        onclick="buyNow('sultan oud',200)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/r2.jpeg">
+      <h4>DESERT ROSE MIST</h4>
+      <p>₹100</p><button onclick="addToCart('DESERT ROSE MIST',100)">Add To Cart</button><button
+        onclick="buyNow('DESERT ROSE MIST',100)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/r3.jpeg">
+      <h4>ROYAL SAPPHIRE</h4>
+      <p>₹200</p><button onclick="addToCart('ROYAL SAPPHIRE',200)">Add To Cart</button><button
+        onclick="buyNow('ROYAL SAPPHIRE',200)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/r4.jpeg">
+      <h4>MIDNIGHT JASMINE FUSION</h4>
+      <p>₹150</p><button onclick="addToCart('MIDNIGHT JASMINE FUSION',150)">Add To Cart</button><button
+        onclick="buyNow('MIDNIGHT JASMINE FUSION',150)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/GOLDEN AMBER.jpeg">
+      <h4>GOLDEN AMBER ELIXIR</h4>
+      <p>₹320</p><button onclick="addToCart('GOLDEN AMBER ELIXIR',320)">Add To Cart</button><button
+        onclick="buyNow('GOLDEN AMBER ELIXIR',320)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/r7.jpeg">
+      <h4>CELESTIAL MUSK VOYAGE</h4>
+      <p>₹160</p><button onclick="addToCart('CELESTIAL MUSK VOYAGE',160)">Add To Cart</button><button
+        onclick="buyNow('CELESTIAL MUSK VOYAGE',160)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/r8.jpeg">
+      <h4>RUBY MYSTIQUE ESSENCE</h4>
+      <p>₹160</p><button onclick="addToCart('RUBY MYSTIQUE ESSENCE',160)">Add To Cart</button><button
+        onclick="buyNow('RUBY MYSTIQUE ESSENCE',160)">Buy Now</button>
+    </div>
+    <div class="product"><img src="image/r9.jpeg">
+      <h4>SILVER JADE AMBIENCE</h4>
+      <p>₹300</p><button onclick="addToCart('SILVER JADE AMBIENCE',300)">Add To Cart</button><button
+        onclick="buyNow('SILVER JADE AMBIENCE',300)">Buy Now</button>
+    </div>
+  </div>
+
+  <section class="consult">
+    <h2>A Fragrance for Your Soul</h2>
+    <div class="ornament-line">
+      <div class="ornament-diamond"></div>
+    </div>
+    <p>Consult with our master perfumers under the guidance of
+      <span style="color:#C9A84C;">Soman Sarfaraz Gudekar</span> to create your signature scent.
+    </p>
+    <button class="gold-btn">Book a Royal Consultation</button>
+  </section>
+
+  <footer>
+    <p>© 2026 OCEAN-COLLECTION | Luxury Attars</p>
+    <div class="footer" id="contact">
+      <div class="footer-container">
+        <div class="footer-box">
+          <h3>Ocean Collection</h3>
+          <p>Authorized Ocean Collection</p>
+          <p>Mumbai 400010, Maharashtra</p>
+        </div>
+        <div class="footer-box">
+          <h3>Contact</h3>
+          <p>📞 +91 9860367862</p>
+          <p>✉ Oceamempire786@gmail.com</p>
+          <p>🕘 Mon – Sat : 9 AM – 8 PM</p>
+        </div>
+        <div class="footer-box">
+          <h3>Follow Us</h3>
+          <p>Facebook | Instagram | YouTube</p>
+          <p>@oceanempire786</p>
+        </div>
+        <div class="footer-box">
+          <h3>Delivery</h3>
+          <p>All over India 🇮🇳</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Ocean Collection. All Rights Reserved.<br>Designed by Mohammad Soman Sarfaraz
+        Gudekar</div>
+    </div>
+  </footer>
+
+  <div class="fragrance-filter"></div>
+
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script src="reviewStore.js"></script>
+  <script src="productReviews.js"></script>
+  <script src="productStore.js"></script>
+  <script>
+    const adminProducts = window.ProductStore ? window.ProductStore.getAllProducts() : [];
+    if (adminProducts && adminProducts.length > 0) {
+      const container = document.querySelector('.products');
+      adminProducts.forEach((p) => {
+        container.innerHTML += `
+          <div class="product">
+            <img src="${p.image}" alt="${p.name}">
+            <h4>${p.name}</h4>
+            <p>₹${p.price}</p>
+            <button onclick="addToCart('${p.name}', ${p.price})">Add To Cart</button>
+            <button onclick="buyNow('${p.name}', ${p.price})">Buy Now</button>
+          </div>`;
+      });
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="navbar-auth.js"></script>
+</body>
+
+</html>

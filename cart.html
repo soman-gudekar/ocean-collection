@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart – Ocean Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cart.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: #080808;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.18) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .wrapper { width: 100%; max-width: 520px; }
+    .top-ornament { text-align: center; margin-bottom: 1.5rem; }
+    .top-ornament .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; font-weight: 300;
+      letter-spacing: 0.35em; text-transform: uppercase; color: #C9A84C;
+    }
+    .top-ornament .line { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .top-ornament .line::before,
+    .top-ornament .line::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, #C9A84C, transparent);
+    }
+    .top-ornament .diamond { width: 6px; height: 6px; background: #C9A84C; transform: rotate(45deg); }
+    .card {
+      background: #0E0E0E;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 4px; padding: 2.5rem 2.5rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-weight: 300;
+      color: #E8D49A; letter-spacing: 0.04em; margin-bottom: 4px;
+    }
+    .card-title span { color: #C9A84C; }
+    .subtitle {
+      font-size: 12px; font-weight: 300; color: #5A4A20;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 2rem;
+    }
+    .empty {
+      text-align: center; padding: 2rem 0;
+      font-size: 13px; color: #5A4A20; letter-spacing: 0.1em;
+    }
+    .cart-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .item-name {
+      font-size: 14px; font-weight: 300; color: #E8D49A; letter-spacing: 0.05em;
+    }
+    .item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; color: #C9A84C;
+    }
+    .remove-btn {
+      background: none; border: 1px solid rgba(201,168,76,0.2);
+      color: #7A6030; font-family: 'Jost', sans-serif;
+      font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 2px; cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .remove-btn:hover { border-color: #C0392B; color: #E57373; }
+    .divider {
+      display: flex; align-items: center; gap: 12px; margin: 1.25rem 0;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.15);
+    }
+    .divider span { font-size: 10px; letter-spacing: 0.2em; color: #5A4A20; text-transform: uppercase; }
+    .total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .total-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #7A6030;
+    }
+    .total-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 400; color: #C9A84C;
+    }
+    .checkout-btn {
+      width: 100%; padding: 13px;
+      background: #C9A84C; color: #080808;
+      font-family: 'Jost', sans-serif;
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      border: none; border-radius: 2px; cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .checkout-btn:hover { background: #E8C86A; box-shadow: 0 0 30px rgba(201,168,76,0.3); }
+    .checkout-btn:disabled { background: #3A2F10; color: #5A4A20; cursor: not-allowed; }
+    .bottom-ornament { text-align: center; margin-top: 1.5rem; }
+    .bottom-ornament p { font-size: 12px; font-weight: 300; color: #5A4A20; letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="top-ornament">
+    <div class="brand">Ocean Collection</div>
+    <div class="line"><div class="diamond"></div></div>
+  </div>
+
+  <div class="card">
+    <h1 class="card-title">Your <span>Cart</span></h1>
+    <p class="subtitle">The Art of Pure Attar</p>
+
+    <div id="cartItems"></div>
+
+    <div class="divider"><span>Summary</span></div>
+
+    <div class="total-row">
+      <span class="total-label">Total</span>
+      <span class="total-value" id="total">₹0</span>
+    </div>
+
+    <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+
+  <div class="bottom-ornament">
+    <p>Free delivery on orders above ₹999</p>
+  </div>
+</div>
+
+<script src="cart.js"></script>
+<script>
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const container = document.getElementById('cartItems');
+  let total = 0;
+
+  if (cart.length === 0) {
+    container.innerHTML = '<p class="empty">Your cart is empty.</p>';
+    document.getElementById('checkoutBtn').disabled = true;
+  } else {
+    cart.forEach((item, i) => {
+      total += item.price;
+      container.innerHTML += `
+        <div class="cart-item">
+          <span class="item-name">${item.name}</span>
+          <span class="item-price">₹${item.price}</span>
+          <button class="remove-btn" onclick="removeItem(${i})">Remove</button>
+        </div>`;
+    });
+  }
+
+  document.getElementById('total').textContent = '₹' + total;
+
+  // ✅ Save total correctly so payment page can read it
+  localStorage.setItem('totalAmount', total);
+
+  function removeItem(i) {
+    cart.splice(i, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    location.reload();
+  }
+
+  function checkout() {
+    window.location.href = 'checkout.html?total=' + total;
+  }
+</script>
+
+</body>
+</html>

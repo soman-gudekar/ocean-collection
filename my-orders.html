@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders – Ocean Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: #080808;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.18) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+      color: #E8D49A;
+    }
+    .wrapper { width: 100%; max-width: 700px; margin: 0 auto; }
+    .top-ornament { text-align: center; margin-bottom: 1.5rem; }
+    .top-ornament .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; font-weight: 300;
+      letter-spacing: 0.35em; text-transform: uppercase; color: #C9A84C;
+    }
+    .top-ornament .line { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .top-ornament .line::before,
+    .top-ornament .line::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, #C9A84C, transparent);
+    }
+    .top-ornament .diamond { width: 6px; height: 6px; background: #C9A84C; transform: rotate(45deg); }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 300;
+      color: #E8D49A; letter-spacing: 0.04em;
+      text-align: center; margin-bottom: 4px;
+    }
+    .page-title span { color: #C9A84C; }
+    .page-sub {
+      text-align: center; font-size: 11px; font-weight: 300;
+      color: #5A4A20; letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .back-link {
+      display: inline-block; margin-bottom: 1.5rem;
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #7A6030; text-decoration: none;
+      transition: color 0.15s;
+    }
+    .back-link:hover { color: #C9A84C; }
+
+    .order-card {
+      background: #0E0E0E;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px; padding: 1.5rem;
+      margin-bottom: 16px; position: relative;
+    }
+    .order-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+    }
+
+    .order-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+    }
+    .order-date {
+      font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #5A4A20;
+    }
+    .order-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 2px;
+    }
+    .badge-upi  { background: rgba(201,168,76,0.1); color: #C9A84C; border: 1px solid rgba(201,168,76,0.25); }
+    .badge-cod  { background: rgba(110,201,138,0.1); color: #6EC98A; border: 1px solid rgba(110,201,138,0.25); }
+
+    .order-items {
+      font-size: 13px; font-weight: 300; color: #B8A870;
+      line-height: 1.7; margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+
+    .order-footer {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .order-total-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #5A4A20; }
+    .order-total-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; color: #C9A84C;
+    }
+
+    .shipping-info {
+      font-size: 12px; font-weight: 300; color: #5A4A20;
+      letter-spacing: 0.05em; line-height: 1.6;
+    }
+
+    .empty-state {
+      text-align: center; padding: 4rem 2rem;
+    }
+    .empty-state p {
+      font-size: 13px; color: #3A2F10; letter-spacing: 0.1em; margin-bottom: 1.5rem;
+    }
+    .empty-state a {
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #C9A84C; text-decoration: none;
+      border: 1px solid rgba(201,168,76,0.35); padding: 10px 20px; border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .empty-state a:hover { background: rgba(201,168,76,0.06); }
+
+    .loading {
+      text-align: center; padding: 3rem;
+      font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #3A2F10;
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="top-ornament">
+    <div class="brand">Ocean Collection</div>
+    <div class="line"><div class="diamond"></div></div>
+  </div>
+
+  <h1 class="page-title">My <span>Orders</span></h1>
+  <p class="page-sub">Your purchase history</p>
+
+  <a href="index.html" class="back-link">← Back to Home</a>
+
+  <div id="ordersContainer">
+    <div class="loading">Loading your orders…</div>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL  = 'https://fhycrdnrbekttjpzepwy.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZoeWNyZG5yYmVrdHRqcHplcHd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0MjM4MzgsImV4cCI6MjA4ODk5OTgzOH0.6zPI0zIaLdHC3_qig7_JSw4JxxEa8TaRtVPgXJ74EI0';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+  async function loadOrders() {
+    const container = document.getElementById('ordersContainer');
+
+    // Check if user is logged in
+    const { data: { user } } = await db.auth.getUser();
+    if (!user) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    // Fetch this user's orders
+    const { data: orders, error } = await db
+      .from('orders')
+      .select('*')
+      .eq('user_email', user.email)
+      .order('ordered_at', { ascending: false });
+
+    if (error) {
+      container.innerHTML = '<div class="empty-state"><p>Could not load orders. Please try again.</p></div>';
+      return;
+    }
+
+    if (!orders || orders.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <p>You have no orders yet.</p>
+          <a href="index.html">Start Shopping</a>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = orders.map(order => {
+      const date = new Date(order.ordered_at).toLocaleDateString('en-IN', {
+        day: 'numeric', month: 'long', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+      const badgeClass = order.payment_method === 'UPI' ? 'badge-upi' : 'badge-cod';
+      const shipping = [order.shipping_name, order.shipping_phone, order.shipping_address]
+        .filter(Boolean).join(' · ');
+
+      return `
+        <div class="order-card">
+          <div class="order-header">
+            <span class="order-date">${date}</span>
+            <div class="order-badges">
+              <span class="badge ${badgeClass}">${order.payment_method}</span>
+            </div>
+          </div>
+          <div class="order-items">${order.items}</div>
+          <div class="order-footer">
+            <div class="shipping-info">${shipping}</div>
+            <div>
+              <div class="order-total-label">Total paid</div>
+              <div class="order-total-value">₹${order.total}</div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  loadOrders();
+</script>
+
+</body>
+</html>
